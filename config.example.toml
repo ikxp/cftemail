@@ -1,0 +1,113 @@
+# cloudflare_temp_email 安装器配置模板
+#
+# 使用方式：
+# 1. 复制本文件为同目录下的 config.toml
+# 2. 按需修改下面的值
+# 3. 运行 python3 scripts/install_cloudflare_temp_email.py
+#
+# 说明：
+# - 脚本会优先读取 scripts/config.toml
+# - 命令行参数可覆盖这里的同名配置
+# - 除必须手动在 Cloudflare / LINUX DO 页面完成的步骤外，存在 config.toml 时会尽量走全自动流程
+# - 安装完成后，脚本会回写/更新 config.toml，其中包含 admin_password 与 jwt
+
+
+# ----------------------------
+# 必填项
+# ----------------------------
+
+# 主域名，用于接收临时邮件
+domain = "example.com"
+
+# 后台管理员密码
+admin_password = "linuxdo"
+
+
+# ----------------------------
+# 可选项：安全与密钥
+# 留空时脚本会自动生成，并在流程结束后回写到 config.toml
+# ----------------------------
+
+# jwt = ""
+
+
+# ----------------------------
+# 可选项：LINUX DO OAuth2
+# 当 oauth_linuxdo = true 时，client_id / client_secret 必填
+# 回调地址固定为：https://<pages_domain>/user/oauth2/callback
+# ----------------------------
+
+# oauth_linuxdo = false
+# client_id = ""
+# client_secret = ""
+
+
+# ----------------------------
+# 可选项：源码与 Cloudflare
+# ----------------------------
+
+# 本地源码仓库目录
+# 支持相对路径；如果是相对路径，会按 config.toml 所在目录解析
+# repo_dir = "./cloudflare_temp_email"
+
+# 缺少本地仓库时，用于 clone 的仓库地址
+# repo_url = "https://github.com/dreamhunter2333/cloudflare_temp_email.git"
+
+# 多 Cloudflare 账号时建议填写
+# account_id = ""
+
+
+# ----------------------------
+# 可选项：资源命名
+# 留空时脚本会按 domain 自动生成
+# ----------------------------
+
+# worker_name = ""
+# worker_domain = ""
+# pages_project = ""
+# pages_domain = ""
+# d1_name = ""
+
+
+# ----------------------------
+# 可选项：业务配置
+# ----------------------------
+
+# D1 区域提示，可选值：
+# "weur" "eeur" "apac" "oc" "wnam" "enam"
+# d1_location = ""
+
+# 生成邮箱地址时使用的默认前缀
+# 留空表示不设置前缀
+# prefix = ""
+
+# Worker 默认语言："zh" 或 "en"
+# default_lang = "zh"
+
+# 页面中展示的管理员联系方式
+# admin_contact = ""
+
+# Pages 生产分支名称
+# production_branch = "production"
+
+# 手动配置步骤的轮询间隔秒数
+# wait_seconds = 15
+
+# 保留兼容参数；当前版本探测收件测试固定轮询 10 次，每次 30 秒
+# probe_timeout = 1800
+
+# 前端构建时为 Node.js 指定的堆内存上限，单位 MB
+# 服务器内存较小、构建报 heap out of memory 时可调大
+# frontend_build_memory_mb = 2048
+
+# 关闭 Python urllib HTTPS 证书校验
+# insecure_ssl = false
+
+# 跳过 worker/frontend 的 npm install
+# skip_install = false
+
+# 登录后才能创建邮箱
+# require_login_to_create = true
+
+# 是否允许用户自行注册
+# allow_user_register = false
